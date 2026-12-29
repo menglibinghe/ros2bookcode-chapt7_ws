@@ -1,11 +1,11 @@
 # An automatic patrol robot based on ROS 2, Gazebo and navigation 2
 ## 1. Project description
-After studying the project from the Chapter 7 of the book "Hands-On ROS 2 for Robotics --Programming From Introduction to Practice", I want to realizing the project in C++ instead of Python, as projects in C++ are more robust and comprehensive in practice.
-## 2. Funtions and Targets
-- According to the yaml file (.../share/autopatrol_robot_cpp/config/waypoints.yaml), the robot will patrol along the waypoints from it, leave track behind, take photos at some points and report the points' names.
+After studying the project from Chapter 7 of the book "Hands-On ROS 2 for Robotics --Programming From Introduction to Practice",  I aim to implement the project in C++ instead of Python, as projects in C++ are more robust and comprehensive in practice.
+## 2. Functions and Targets
+- According to the yaml file (.../share/autopatrol_robot_cpp/config/waypoints.yaml), the robot will patrol along the waypoints from it, leave trails behind, take photos at some points and announce the points' names.
 ## 3. Requirements and Installation
-- operating system: Lubuntu 22.04 or Ubuntu 22.04
-- ROS 2 version: Humble
+- operating system: Lubuntu 22.04 or Ubuntu 22.04.
+- ROS 2 version: Humble.
 You need to install Gazebo, slam_toolbox, Navigation 2 etc. just like the book says.
 ## 4. Running the project
 - Clone the whole src folder to your local workspace, then compile them.
