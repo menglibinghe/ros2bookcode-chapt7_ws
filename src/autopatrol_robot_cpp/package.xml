@@ -1,0 +1,43 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd" schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>autopatrol_robot_cpp</name>
+  <version>0.0.0</version>
+  <description>
+  I rewrite patrol node in c++ according to Fishrobot(Python),
+  before running it, you need to start the same launch files 
+  to start Gazebo and navigation 2 framework as the book says.
+  </description>
+  <maintainer email="menglibinghe@163.com">lubuntu</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>rclcpp_action</depend>
+  <depend>nav2_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>tf2</depend>
+  <depend>tf2_ros</depend>
+  <depend>tf2_geometry_msgs</depend>
+  <depend>libyaml-cpp-dev</depend>
+  <depend>ament_index_cpp</depend>
+  <depend>libespeak-ng-dev</depend>   <!--对应包名的rosdep键-->
+  <depend>autopatrol_interfaces</depend>
+  <depend>sensor_msgs</depend>
+  <depend>cv_bridge</depend>
+  <depend>image_transport</depend>
+  <depend>cmath</depend>
+
+  <!--只有在运行：ros2 launch...阶段才会被 Python 解释器读取和执行, 
+  编译 C++ 代码的阶段，编译器根本不需要去读取 ros2launch-->
+  <exec_depend>ros2launch</exec_depend>
+
+  <!--作用阶段：仅在测试阶段（即你执行 colcon test 时）生效-->
+  <test_depend>ament_lint_auto</test_depend>
+  <test_depend>ament_lint_common</test_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
