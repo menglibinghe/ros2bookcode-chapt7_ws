@@ -64,7 +64,6 @@ public:
         image_sub_ = this->create_subscription<sensor_msgs::msg::Image>(
             "/camera_sensor/image_raw", 10,
             std::bind(&MultiNavClient::image_callback, this, std::placeholders::_1));
-
     }
     
     //获取当前位姿的函数
