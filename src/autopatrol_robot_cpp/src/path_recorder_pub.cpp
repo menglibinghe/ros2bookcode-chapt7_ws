@@ -37,7 +37,7 @@ private:
         auto tf = tf_buffer_->lookupTransform("map", "base_link", tf2::TimePointZero);
 
         geometry_msgs::msg::PoseStamped pose;       // 创建一个位姿点消息类对象，用于存储机器人当前在地图中的位姿
-        pose.header.frame_id = "map";
+        pose.header.frame_id = "map"; 
         pose.header.stamp = this->now();
         pose.pose.position.x = tf.transform.translation.x;
         pose.pose.position.y = tf.transform.translation.y;
