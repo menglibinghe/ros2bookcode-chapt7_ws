@@ -20,7 +20,6 @@
 #include <utility>                                              // 用于 std::make_pair(),// 自动推导为 pair<std::string, bool>，然后形成类似列表(内含结构体），存储路径点名称和拍照标志，还有std::pair<std::string, bool>类别
 
 
-
 using NavigateToPose = nav2_msgs::action::NavigateToPose;
 using GoalHandleNavToPose = rclcpp_action::ClientGoalHandle<NavigateToPose>;
 using geometry_msgs::msg::PoseWithCovarianceStamped;
@@ -68,7 +67,6 @@ public:
 
     }
     
-
     //获取当前位姿的函数
     PoseWithCovarianceStamped get_current_pose(){
         PoseWithCovarianceStamped current_pose;
