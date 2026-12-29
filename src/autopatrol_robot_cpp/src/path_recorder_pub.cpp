@@ -4,7 +4,7 @@
 #include <tf2_ros/transform_listener.h>
 #include <cmath>
 
-// 这个节点的作用是订阅机器人在地图中的位姿，并将其记录为路径，发布到自定义的/actual_path话题上。
+// 这个节点的作用是订阅机器人在地图中的位姿，并将其记录为路径，发布到自定义的/actual_path话题上，然后在Rviz添加/actual_path话题即可看到机器人在地图中的轨迹
 class PathRecorderPub : public rclcpp::Node {
 public:
     PathRecorderPub() : Node("path_recorder") {
