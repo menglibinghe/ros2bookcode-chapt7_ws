@@ -9,9 +9,9 @@ using std::placeholders::_1;
 using std::placeholders::_2;
 using autopatrol_interfaces::srv::SpeechText;
 
+// 语音播报节点类,作为服务端播报服务消息文本
 class Speaker : public rclcpp::Node {
 public:
-    // 修复1：加上 std:: 命名空间，并使用常量引用传递
     Speaker(std::string node_name) : Node(node_name) {
         
         //初始化espeak-ng库。AUDIO_OUTPUT_PLAYBACK表示直接播放音频；第一个0表示使用默认缓冲区大小；nullptr表示使用默认数据路径；最后一个0为保留标志位。
@@ -24,10 +24,10 @@ public:
         // 设置为中文语音
         espeak_SetVoiceByName("cmn");
 
-        //SpeechText为原始的srv文件名，自动生成的C++类名为SpeechText，对应头文件为speech_text.hpp
+        //SpeechText为原始的srv文件名，自动生成的类名也为SpeechText，对应头文件为speech_text.hpp
         server_ = this->create_service<SpeechText>(
             "speak_text_srv",                           //服务名称
-            std::bind(&Speaker::speak_text_callback, this, _1, _2)  //_1 和 _2 分别占位请求和响应指针
+            std::bind(&Speaker::speak_text_callback, this, _1, _2)  //_1 和 _2为占位符分别表示请求和响应指针
         );
         
         RCLCPP_INFO(this->get_logger(), "Speaker Service is ready.");
